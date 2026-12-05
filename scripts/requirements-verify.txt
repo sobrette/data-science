@@ -3,3 +3,4 @@ numpy==1.26.4
 pandas==2.2.0
 matplotlib==3.8.4  # Pyodide ships 3.5.2; no wheel for 3.12, plots are not text-verified
 scipy==1.12.0
+pytest==8.1.1      # used by the testing chapter's examples
