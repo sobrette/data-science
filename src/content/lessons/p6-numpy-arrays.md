@@ -659,7 +659,7 @@ mean price: matching 402.5k vs others 292.8k
 (array(['other', 'target'], dtype='<U6'), array([93, 27]))
 ```
 
-The matching houses cost about 110k more on average. That does **not** show that being central adds 110k: houses with more bedrooms are also bigger, and size drives price. Separating such effects needs a model that adjusts for several variables at once (regression, Phase 13). `data.T` turns the `(120, 5)` matrix into 5 rows, so tuple unpacking hands out one column each, all as views with no copying. `np.where(cond, a, b)` is the vectorised form of `a if cond else b`.
+The matching houses cost about 110k more on average. That does **not** show that being central adds 110k: houses with more bedrooms are also bigger, and size drives price. Separating such effects needs a model that adjusts for several variables at once (regression, Phase 15). `data.T` turns the `(120, 5)` matrix into 5 rows, so tuple unpacking hands out one column each, all as views with no copying. `np.where(cond, a, b)` is the vectorised form of `a if cond else b`.
 
 ### Real-world Data Science: exploring the housing data as arrays
 

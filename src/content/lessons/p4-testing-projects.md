@@ -278,7 +278,7 @@ print(int(pytest.main(["-q", "-p", "no:cacheprovider", "-W", "ignore::Deprecatio
 `pandas.testing.assert_frame_equal` compares values, dtypes, column names and the index, and prints a precise diff on failure. NumPy's equivalent is `numpy.testing.assert_allclose`.
 
 > [!DS]
-> Some things are not unit-testable: "is the model good?" is an evaluation question, answered with validation metrics (Phase 13), not with `assert`. But you can still test that training runs end to end on 50 rows, that predictions have the right shape, and that a fixed seed gives identical results twice.
+> Some things are not unit-testable: "is the model good?" is an evaluation question, answered with validation metrics (Phase 14), not with `assert`. But you can still test that training runs end to end on 50 rows, that predictions have the right shape, and that a fixed seed gives identical results twice.
 
 ## Managing dependencies
 

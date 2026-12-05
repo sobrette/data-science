@@ -321,7 +321,7 @@ print(np.std(data), np.std(data, ddof=1).round(4), round(statistics.stdev(data),
 2.0 2.1381 2.1381
 ```
 
-Phase 9 explains when each formula is appropriate.
+Phase 12 explains when each formula is appropriate.
 
 ## Random number generation
 
@@ -347,7 +347,7 @@ print(rng.permutation(5))
 [1 0 4 3 2]
 ```
 
-Common distributions: `random`, `uniform`, `integers`, `normal`, `binomial`, `poisson`, `exponential`, `choice` (sampling with or without replacement, optionally weighted), `shuffle` and `permutation`. Phase 10 explains the distributions themselves.
+Common distributions: `random`, `uniform`, `integers`, `normal`, `binomial`, `poisson`, `exponential`, `choice` (sampling with or without replacement, optionally weighted), `shuffle` and `permutation`. Phase 11 explains the distributions themselves.
 
 > [!COMPARE]
 > Older code uses the **legacy** global API: `np.random.seed(0)` followed by `np.random.rand()` or `np.random.randn()`. It still works but is discouraged. One global state shared by all code makes reproducibility fragile, because any library that draws a random number shifts your sequence. A `Generator` object is like a C# `new Random(seed)` instance: local, explicit, and passed to whatever needs it.
@@ -513,7 +513,7 @@ print(A.T, np.trace(A))
  [1. 2.]] 5.0
 ```
 
-These are the building blocks of linear regression (the normal equation), PCA (eigenvectors of the covariance matrix) and many other methods. Phase 9 covers the mathematics.
+These are the building blocks of linear regression (the normal equation), PCA (eigenvectors of the covariance matrix) and many other methods. Phase 11 covers the mathematics.
 
 ## Array views versus copies
 
@@ -764,7 +764,7 @@ How to read the result:
 
 - **Fit quality.** The model explains 97% of the price variance on houses it never saw, and cuts the error from 115.9k (predicting the mean) to 18.6k. The data is synthetic and was generated from a nearly linear rule, so real housing data will not fit this well.
 - **Coefficients are "holding the other features fixed".** One extra square metre adds about 2.33k when bedrooms, age and distance stay the same. Each year of age costs about 0.93k, and each kilometre from the centre about 4.11k.
-- **Compare with the one-feature model in Phase 5**, which gave 2.70k per square metre. Part of what area "explained" there is now credited to bedrooms. Area and bedrooms are strongly correlated (r ≈ 0.95, multicollinearity), so their individual coefficients are less stable than the predictions. Phase 13 covers this.
+- **Compare with the one-feature model in Phase 5**, which gave 2.70k per square metre. Part of what area "explained" there is now credited to bedrooms. Area and bedrooms are strongly correlated (r ≈ 0.95, multicollinearity), so their individual coefficients are less stable than the predictions. Phase 15 covers this.
 - **Leakage was avoided**: the standardisation statistics `mu` and `sigma` came from the training rows only.
 
 ## Comparisons with other languages

@@ -700,7 +700,7 @@ device.os         iOS
 
 ### Real-world Data Science: an outlier detector fitted on training data
 
-A closure is a compact way to express *fit, then apply*. The statistics are computed once from training data and captured, and the returned function applies them to new values. scikit-learn's `fit`/`transform` follows the same idea (Phase 13), and it prevents *data leakage*: test data never influences the parameters.
+A closure is a compact way to express *fit, then apply*. The statistics are computed once from training data and captured, and the returned function applies them to new values. scikit-learn's `fit`/`transform` follows the same idea (Phase 14), and it prevents *data leakage*: test data never influences the parameters.
 
 ```python
 import csv
@@ -739,7 +739,7 @@ held-out rows: 46, flagged: 0
 None of the 46 held-out rows is extreme, so nothing is flagged. That is a legitimate result, not a bug. The new amounts show the rule firing. `mean` and `sd` live in the closure, so `flag` can be applied to any later transaction without recomputing them and without access to the training list.
 
 > [!WARNING]
-> The standard deviation (97.53) is larger than the mean (95.45): amounts are strongly right-skewed, and the largest training values inflate `sd` itself. A z-score rule assumes roughly symmetric data. For skewed data, robust rules based on the median and IQR or MAD work better (Phase 12).
+> The standard deviation (97.53) is larger than the mean (95.45): amounts are strongly right-skewed, and the largest training values inflate `sd` itself. A z-score rule assumes roughly symmetric data. For skewed data, robust rules based on the median and IQR or MAD work better (Phase 10).
 
 ## Comparisons with other languages
 

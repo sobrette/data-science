@@ -697,7 +697,7 @@ The loop never checks which imputer it holds: that is polymorphism. The base cla
 
 ### Real-world Data Science: a scikit-learn-style scaler and model on the housing data
 
-This example builds two components that follow the scikit-learn conventions exactly: a `StandardScaler` and a one-feature `LinearRegression`. It then uses them correctly: split first, fit on the training data only, and evaluate on the test data. (Phases 6 and 13 replace these with NumPy and the real scikit-learn.)
+This example builds two components that follow the scikit-learn conventions exactly: a `StandardScaler` and a one-feature `LinearRegression`. It then uses them correctly: split first, fit on the training data only, and evaluate on the test data. (Phases 6 and 15 replace these with NumPy and the real scikit-learn.)
 
 ```python
 import csv
@@ -760,7 +760,7 @@ test MAE = 35.6k  (predicting the training mean: 92.4k)
 => +1 sqm adds about 2.70k to the price
 ```
 
-The model is evaluated against a **baseline**: always predicting the training mean. Using area cuts the error from 92.4k to 35.6k. The coefficient is learned on the standardised feature, so it means "+122.8k per standard deviation of area (45.6 sqm)"; dividing by `scale_` converts it back to about 2.70k per square metre. Every learned quantity (`mean_`, `scale_`, `coef_`, `intercept_`) came from the 96 training rows only, so the test error is an honest estimate for unseen houses. The plain sequential split works here because the synthetic rows have no meaningful order. For real data, shuffle before splitting, or split by time when the rows are ordered in time (Phase 13).
+The model is evaluated against a **baseline**: always predicting the training mean. Using area cuts the error from 92.4k to 35.6k. The coefficient is learned on the standardised feature, so it means "+122.8k per standard deviation of area (45.6 sqm)"; dividing by `scale_` converts it back to about 2.70k per square metre. Every learned quantity (`mean_`, `scale_`, `coef_`, `intercept_`) came from the 96 training rows only, so the test error is an honest estimate for unseen houses. The plain sequential split works here because the synthetic rows have no meaningful order. For real data, shuffle before splitting, or split by time when the rows are ordered in time (Phase 14).
 
 ## Comparisons with other languages
 
