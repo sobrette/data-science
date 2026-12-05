@@ -84,6 +84,15 @@ self.onmessage = async (event: MessageEvent<In>) => {
           if (match) post({ type: 'status', text: `Installing packages: ${match[1]}` });
         },
       });
+      // zoneinfo is in the standard library, but the time-zone database ships separately as tzdata.
+      if (/^\s*(import|from)\s+zoneinfo/m.test(msg.code)) {
+        post({ type: 'status', text: 'Loading time-zone data…' });
+        try {
+          await pyodide.loadPackage('tzdata');
+        } catch {
+          /* zoneinfo will raise ZoneInfoNotFoundError, which explains the problem itself */
+        }
+      }
       if (/^\s*(import|from)\s+seaborn/m.test(msg.code)) {
         post({ type: 'status', text: 'Installing seaborn with micropip…' });
         await pyodide.loadPackage('micropip');
