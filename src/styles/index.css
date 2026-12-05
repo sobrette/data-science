@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+.dark { color-scheme: dark; }
+
+html { scroll-behavior: smooth; }
+body { font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11'; -webkit-font-smoothing: antialiased; }
+
+/* highlight.js theme (works on the dark code-block background in both modes) */
+.hljs { color: #e2e8f0; background: transparent; }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-meta .hljs-keyword { color: #c4b5fd; }
+.hljs-string, .hljs-meta .hljs-string, .hljs-regexp { color: #86efac; }
+.hljs-number, .hljs-literal { color: #fdba74; }
+.hljs-comment, .hljs-quote { color: #64748b; font-style: italic; }
+.hljs-title, .hljs-title.function_, .hljs-section { color: #7dd3fc; }
+.hljs-title.class_ { color: #fcd34d; }
+.hljs-params, .hljs-variable { color: #e2e8f0; }
+.hljs-meta, .hljs-meta.prompt_ { color: #f472b6; }
+.hljs-attr, .hljs-attribute, .hljs-property { color: #93c5fd; }
+.hljs-subst { color: #e2e8f0; }
+
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
