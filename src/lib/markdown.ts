@@ -20,13 +20,18 @@ export function plainHeading(text: string) {
 export function extractToc(md: string): TocItem[] {
   const slugger = new GithubSlugger();
   const items: TocItem[] = [];
-  let inFence = false;
+  // CommonMark fences: up to 3 spaces of indent; a fence closes only with the same character and at least the same length.
+  let fence: string | null = null;
   for (const line of md.split('\n')) {
-    if (/^\s*(```|~~~)/.test(line)) {
-      inFence = !inFence;
+    const f = /^ {0,3}(`{3,}|~{3,})/.exec(line);
+    if (fence === null && f) {
+      fence = f[1];
       continue;
     }
-    if (inFence) continue;
+    if (fence !== null) {
+      if (f && f[1][0] === fence[0] && f[1].length >= fence.length && line.trim() === f[1]) fence = null;
+      continue;
+    }
     const m = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line);
     if (!m) continue;
     const text = plainHeading(m[2]);
