@@ -209,7 +209,7 @@ export const CHAPTERS: Chapter[] = [
     summary: 'import pandas as pd, Series, DataFrame, index, reading CSV/Excel/JSON/Parquet/SQL, inspection, selecting rows/columns, loc vs iloc.',
     topics: ['What is Pandas?', 'Why Data Scientists use Pandas', 'Installing and importing Pandas', 'Understanding import pandas as pd', 'Series', 'DataFrames', 'DataFrame indexes', 'Creating DataFrames', 'Reading CSV files', 'Reading Excel files', 'Reading JSON files', 'Reading Parquet files', 'Reading data from SQL databases', 'Inspecting datasets', 'Selecting columns', 'Selecting rows', 'loc versus iloc'],
     objectives: ['Create DataFrames from dicts and files', 'Inspect with head/info/describe', 'Select with [], loc and iloc'],
-    prerequisites: ['p6-numpy-arrays', 'p2-dicts-sets', 'p4-files-data-formats'], difficulty: 'intermediate', domains: ['python', 'data-analysis'], estimatedMinutes: 60, status: 'planned',
+    prerequisites: ['p6-numpy-arrays', 'p2-dicts-sets', 'p4-files-data-formats'], difficulty: 'intermediate', domains: ['python', 'data-analysis'], estimatedMinutes: 60, status: 'complete',
     widgets: ['dataframe-filter'],
   },
   {
