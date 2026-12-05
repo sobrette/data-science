@@ -225,7 +225,7 @@ export const CHAPTERS: Chapter[] = [
     summary: 'merge/join/concat, pivot tables, crosstab, melt, MultiIndex, rolling and window functions, method chaining, performance and export.',
     topics: ['Merge', 'Join', 'Concatenation', 'Pivot tables', 'Crosstab', 'Melt and reshaping', 'MultiIndex', 'Rolling operations', 'Window functions', 'Method chaining', 'Pandas performance optimization', 'Exporting datasets', 'End-to-end Pandas data analysis'],
     objectives: ['Merge like SQL joins and validate cardinality', 'Pivot and melt between wide/long', 'Compute rolling and cumulative metrics'],
-    prerequisites: ['p7-pandas-transform'], difficulty: 'intermediate', domains: ['python', 'data-analysis', 'sql'], estimatedMinutes: 60, status: 'planned',
+    prerequisites: ['p7-pandas-transform'], difficulty: 'intermediate', domains: ['python', 'data-analysis', 'sql'], estimatedMinutes: 60, status: 'complete',
     widgets: ['dataframe-merge'],
   },
   // ───────────────────────── Phase 8 ─────────────────────────
