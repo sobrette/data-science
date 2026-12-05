@@ -1,0 +1,166 @@
+import type { QuizQuestion } from '../../types';
+
+const quiz: QuizQuestion[] = [
+  {
+    id: 'p3s-1', kind: 'concept', reference: 'The LEGB scope rule',
+    prompt: 'In what order does Python search scopes for a name?',
+    options: [
+      { text: 'Global → Local → Built-in', why: 'The local scope is searched first, and the enclosing scope is missing.' },
+      { text: 'Local → Enclosing → Global → Built-in', why: 'Correct. LEGB.' },
+      { text: 'Built-in → Global → Local', why: 'Built-ins are searched last; that is why you can shadow them.' },
+      { text: 'Local → Block → Global', why: 'Python has no block scope.' },
+    ],
+    correct: 1,
+    explanation: 'The first scope containing the name wins. If none does, `NameError` is raised.',
+  },
+  {
+    id: 'p3s-2', kind: 'debugging', reference: 'Scope is decided when the function is compiled',
+    prompt: 'Why does this raise `UnboundLocalError`?',
+    code: 'count = 0\n\ndef increment():\n    count += 1\n\nincrement()',
+    options: [
+      { text: '`count` was never defined', why: 'It is defined globally.' },
+      { text: 'The assignment makes `count` local for the whole function, so `+=` reads a local that has no value yet', why: 'Correct.' },
+      { text: 'Integers are immutable', why: 'Immutability is not the cause; any rebinding would do this.' },
+      { text: 'Globals can never be read inside functions', why: 'Reading them is fine; assigning makes the name local.' },
+    ],
+    correct: 1,
+    explanation: 'Return the new value instead, or declare `global count` if you really need module state.',
+  },
+  {
+    id: 'p3s-3', kind: 'output', reference: 'Local and global variables',
+    prompt: 'What does this print?',
+    code: 'threshold = 10\n\ndef tighten():\n    threshold = 5\n    return threshold\n\nprint(tighten(), threshold)',
+    options: [
+      { text: '`5 5`', why: 'The assignment created a local; the global is unchanged.' },
+      { text: '`5 10`', why: 'Correct.' },
+      { text: '`10 10`', why: 'The function returns its local 5.' },
+      { text: '`UnboundLocalError`', why: 'The local is assigned before it is read.' },
+    ],
+    correct: 1,
+    explanation: 'Without `global`, assignment inside a function never touches the module-level name.',
+  },
+  {
+    id: 'p3s-4', kind: 'syntax', reference: 'The `nonlocal` statement',
+    prompt: 'Which statement lets an inner function rebind a variable of its enclosing function?',
+    options: [
+      { text: '`global`', why: '`global` refers to module-level names.' },
+      { text: '`nonlocal`', why: 'Correct.' },
+      { text: '`outer`', why: 'There is no such keyword.' },
+      { text: 'None: inner functions can rebind enclosing variables directly', why: 'Assignment would create a new local.' },
+    ],
+    correct: 1,
+    explanation: 'Mutating an object (`items.append(x)`) needs no declaration; rebinding a name does.',
+  },
+  {
+    id: 'p3s-5', kind: 'output', reference: 'The late-binding trap',
+    prompt: 'What does this print?',
+    code: 'fs = [lambda: i for i in range(3)]\nprint([f() for f in fs])',
+    options: [
+      { text: '`[0, 1, 2]`', why: 'The lambdas look `i` up when called, not when created.' },
+      { text: '`[2, 2, 2]`', why: 'Correct. They all share one `i`, which ends at 2.' },
+      { text: '`[3, 3, 3]`', why: '`range(3)` ends at 2.' },
+      { text: '`NameError`', why: 'The closure keeps `i` alive.' },
+    ],
+    correct: 1,
+    explanation: 'Fix it with `lambda i=i: i`, a factory function or `functools.partial`.',
+  },
+  {
+    id: 'p3s-6', kind: 'concept', reference: 'How closures capture variables',
+    prompt: 'What does a closure capture?',
+    options: [
+      { text: 'A copy of each value at the time the inner function is defined', why: 'That is why the late-binding trap surprises people. It is not a copy.' },
+      { text: 'The variables themselves (via shared cell objects)', why: 'Correct. Later changes are visible.' },
+      { text: 'Only global variables', why: 'Globals are not captured; closures capture enclosing function variables.' },
+      { text: 'Nothing; enclosing variables are destroyed when the outer function returns', why: 'Cells keep them alive.' },
+    ],
+    correct: 1,
+    explanation: '`f.__closure__` holds the cells; `cell.cell_contents` shows the current value.',
+  },
+  {
+    id: 'p3s-7', kind: 'output', reference: 'The `nonlocal` statement',
+    prompt: 'What does the last line print?',
+    code: 'def make_counter():\n    count = 0\n    def inc():\n        nonlocal count\n        count += 1\n        return count\n    return inc\n\na = make_counter()\nb = make_counter()\na(); a()\nprint(a(), b())',
+    options: [
+      { text: '`3 1`', why: 'Correct. Each call to `make_counter` creates a new `count`.' },
+      { text: '`3 4`', why: 'The counters do not share state.' },
+      { text: '`1 1`', why: '`nonlocal` lets the state persist between calls.' },
+      { text: '`UnboundLocalError`', why: '`nonlocal` prevents it.' },
+    ],
+    correct: 0,
+    explanation: 'Closures give each factory call independent, private state.',
+  },
+  {
+    id: 'p3s-8', kind: 'concept', reference: 'The recursion limit',
+    prompt: 'A recursive function processes a linked chain of 50,000 records and raises `RecursionError`. What is the best fix?',
+    options: [
+      { text: '`sys.setrecursionlimit(100_000)`', why: 'It moves the cliff and can crash the interpreter.' },
+      { text: 'Rewrite it as a loop', why: 'Correct. Python has no tail-call optimisation, so linear recursion uses one frame per step.' },
+      { text: 'Make it tail-recursive', why: 'CPython does not optimise tail calls.' },
+      { text: 'Add `@lru_cache`', why: 'Caching does not reduce depth for distinct inputs.' },
+    ],
+    correct: 1,
+    explanation: 'Use recursion for naturally recursive, shallow data (trees, nested JSON) and loops for long chains.',
+  },
+  {
+    id: 'p3s-9', kind: 'output', reference: 'Type hints are not enforced',
+    prompt: 'What does `double("ab")` return, given `def double(x: int) -> int: return x * 2`?',
+    options: [
+      { text: '`TypeError`', why: 'CPython does not check annotations.' },
+      { text: '`"abab"`', why: 'Correct. Hints are ignored at run time.' },
+      { text: '`None`', why: 'The function returns `x * 2`.' },
+      { text: '`4`', why: '`"ab"` is not converted to a number.' },
+    ],
+    correct: 1,
+    explanation: 'Run mypy or pyright to catch this before the code runs.',
+  },
+  {
+    id: 'p3s-10', kind: 'syntax', reference: 'Optional type annotations',
+    prompt: 'Which annotation means "a string or None, defaulting to None"?',
+    options: [
+      { text: '`suffix: Optional[str]`', why: 'This allows None but provides no default, so the argument is still required.' },
+      { text: '`suffix: str | None = None`', why: 'Correct.' },
+      { text: '`suffix: str = Optional`', why: 'That sets the default to the `Optional` object itself.' },
+      { text: '`suffix?: str`', why: 'That is TypeScript syntax.' },
+    ],
+    correct: 1,
+    explanation: '`Optional[X]` is `X | None`. A default value is what makes an argument optional to pass.',
+  },
+  {
+    id: 'p3s-11', kind: 'comparison', reference: 'Type hints are not enforced',
+    prompt: 'Which statement about Python type hints vs TypeScript is accurate?',
+    options: [
+      { text: 'Both are enforced at run time', why: 'Neither is.' },
+      { text: 'Both are checked by a separate tool and ignored at run time, but Python runs even if you never run the checker', why: 'Correct.' },
+      { text: 'Python hints are enforced; TypeScript types are erased', why: 'Python hints are not enforced.' },
+      { text: 'Python hints are compiled into faster code', why: 'CPython does not use them for optimisation.' },
+    ],
+    correct: 1,
+    explanation: 'Teams add mypy or pyright to CI to get TypeScript-like guarantees.',
+  },
+  {
+    id: 'p3s-12', kind: 'concept', reference: 'Function documentation',
+    prompt: 'Which docstring convention do NumPy, Pandas and scikit-learn use?',
+    options: [
+      { text: 'Google style (`Args:`, `Returns:`)', why: 'Common elsewhere, but not in these libraries.' },
+      { text: 'NumPy style (`Parameters`, `Returns` sections underlined with dashes)', why: 'Correct.' },
+      { text: 'XML doc comments', why: 'That is C#.' },
+      { text: 'JSDoc tags', why: 'That is JavaScript.' },
+    ],
+    correct: 1,
+    explanation: 'Try `pd.read_csv?` in Jupyter to see a NumPy-style docstring.',
+  },
+  {
+    id: 'p3s-13', kind: 'scenario', reference: 'Real-world Data Science: an outlier detector fitted on training data',
+    prompt: 'Why does `fit_outlier_flagger(train)` compute the mean and standard deviation from training data only, and capture them in a closure?',
+    options: [
+      { text: 'Closures are faster than plain functions', why: 'Speed is not the point.' },
+      { text: 'So new data is judged by fixed, previously learned parameters, without test data leaking into them', why: 'Correct. This is the fit/transform idea.' },
+      { text: 'Because `statistics.stdev` cannot be called twice', why: 'It can.' },
+      { text: 'To avoid using a global variable for `train`', why: 'That is a side benefit, not the main reason.' },
+    ],
+    correct: 1,
+    explanation: 'scikit-learn transformers follow the same pattern: `fit` learns parameters, then `transform` applies them.',
+  },
+];
+
+export default quiz;
