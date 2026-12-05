@@ -31,9 +31,11 @@ The curriculum has **21 phases (0–20) and 60 chapters**. Each chapter is eithe
 | 4 Modules, files and projects (4) | ✅ written |
 | 5 Object-oriented Python (2) | ✅ written |
 | 6 NumPy (2) | ✅ written |
-| 7–20 Pandas, visualisation, statistics, ML, MLOps, career | 🗺️ planned: outlines, objectives, widgets, projects, flashcards and interview questions exist, but lesson text is not yet written |
+| 7 Pandas (3) | ✅ written |
+| 8 Visualisation: Matplotlib, Seaborn, Plotly, storytelling (2) | ✅ written, with rendered figures and interactive Plotly charts |
+| 9–20 Scientific stack, EDA, maths, statistics, SQL, ML, MLOps, career | 🗺️ planned: outlines, objectives, widgets, projects, flashcards and interview questions exist, but lesson text is not yet written |
 
-**Written so far: 26 chapters, about 90,000 words including code, 527 verified Python examples, and 26 quizzes of 12–14 questions each.** Every quiz option has its own explanation and links to the lesson section it tests.
+**Written so far: 31 chapters, about 114,000 words including code, 625 verified Python examples, 28 generated figures, and 31 quizzes of 12–14 questions each.** Every quiz option has its own explanation and links to the lesson section it tests.
 
 Every written chapter includes:
 
@@ -136,6 +138,20 @@ The library versions match the in-browser runtime. Each example runs as `main.py
 - `...` inside a line matches any text, for timings and memory addresses.
 
 Blocks tagged `text` are illustrative and are not executed.
+
+### Authoring helpers
+
+```bash
+.venv-verify/bin/python scripts/fill_outputs.py <lesson-id>    # replace ```output blocks containing TODO with the real output
+.venv-verify/bin/python scripts/render_figures.py <lesson-id>  # run plotting examples; copy saved .png/.json into public/figures/<lesson-id>/
+```
+
+How figures work:
+
+- **Matplotlib and Seaborn examples** end with `fig.savefig("name.png")` and are embedded with `![caption](/figures/<lesson-id>/name.png)`.
+- **Plotly examples** end with `fig.write_json("name.json")` and are embedded with a ` ```plotly ` fence containing `/figures/<lesson-id>/name.json`, which renders an interactive chart in the lesson.
+
+The content tests check that every referenced figure exists. After filling outputs or rendering figures, **review them**: the prose around an output must match what it actually shows.
 
 ## Writing a new chapter
 

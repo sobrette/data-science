@@ -241,7 +241,7 @@ export const CHAPTERS: Chapter[] = [
     summary: 'plotly.express, hover and facets, dashboards, narrative structure and communicating findings.',
     topics: ['Plotly', 'Interactive visualizations', 'Data storytelling', 'Communicating findings'],
     objectives: ['Build interactive charts with plotly.express', 'Structure a finding as context → insight → action'],
-    prerequisites: ['p8-matplotlib-seaborn'], difficulty: 'intermediate', domains: ['data-analysis'], estimatedMinutes: 40, status: 'planned',
+    prerequisites: ['p8-matplotlib-seaborn'], difficulty: 'intermediate', domains: ['data-analysis'], estimatedMinutes: 40, status: 'complete',
   },
   // ───────────────────────── Phase 9 ─────────────────────────
   {
