@@ -234,7 +234,7 @@ export const CHAPTERS: Chapter[] = [
     summary: 'The Figure/Axes model, line/bar/hist/scatter/box/violin/heatmap/pair plots, subplots, choosing and interpreting charts, misleading charts.',
     topics: ['Matplotlib', 'Seaborn', 'Figures and axes', 'Line charts', 'Bar charts', 'Histograms', 'Scatter plots', 'Box plots', 'Violin plots', 'Heatmaps', 'Distribution plots', 'Pair plots', 'Subplots', 'Choosing appropriate charts', 'Interpreting visualizations', 'Detecting misleading charts'],
     objectives: ['Use the object-oriented fig, ax API', 'Pick the right chart for the question', 'Spot truncated axes and other distortions'],
-    prerequisites: ['p7-pandas-transform'], difficulty: 'intermediate', domains: ['python', 'data-analysis'], estimatedMinutes: 60, status: 'planned',
+    prerequisites: ['p7-pandas-transform'], difficulty: 'intermediate', domains: ['python', 'data-analysis'], estimatedMinutes: 60, status: 'complete',
   },
   {
     id: 'p8-plotly-storytelling', phaseId: 'p8', title: 'Interactive Plotly Charts and Data Storytelling',

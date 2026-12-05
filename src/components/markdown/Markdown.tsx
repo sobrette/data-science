@@ -9,6 +9,7 @@ import { AlertTriangle, ArrowLeftRight, Cpu, Database, Info, Lightbulb } from 'l
 import { CodeBlock } from '../code/CodeBlock';
 import { preprocessCallouts } from '../../lib/markdown';
 import { WidgetEmbed } from '../../visualizations/WidgetEmbed';
+import { PlotlyFigure } from './PlotlyFigure';
 
 const CALLOUT_STYLE: Record<string, { cls: string; icon: ReactNode }> = {
   Note: { cls: 'border-sky-400 bg-sky-50 dark:bg-sky-950/30', icon: <Info className="h-4 w-4 text-sky-600" /> },
@@ -42,6 +43,7 @@ const components: Components = {
         </Suspense>
       );
     }
+    if (lang === 'plotly') return <PlotlyFigure src={raw.trim()} />;
     return <CodeBlock code={raw} lang={lang === 'text' ? 'plaintext' : lang} />;
   },
   blockquote: ({ children }) => {
@@ -61,6 +63,17 @@ const components: Components = {
       </table>
     </div>
   ),
+  // Lesson figures are generated from the lesson code (scripts/render_figures.py) and stored in /public.
+  // Rendered as spans because Markdown puts images inside <p>; white card so charts stay legible in dark mode.
+  img: ({ src, alt }) => {
+    const url = src?.startsWith('/') ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}${src}` : src;
+    return (
+      <span className="not-prose my-5 block">
+        <img src={url} alt={alt ?? ''} loading="lazy" className="mx-auto block max-h-[480px] w-auto max-w-full rounded-lg border border-slate-200 bg-white p-2 dark:border-slate-700" />
+        {alt && <span className="mt-2 block text-center text-xs text-slate-500 dark:text-slate-400">{alt}</span>}
+      </span>
+    );
+  },
   a: ({ href, children }) => (
     <a href={href} target={href?.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
       {children}

@@ -5,3 +5,5 @@ matplotlib==3.8.4  # Pyodide ships 3.5.2; no wheel for 3.12, plots are not text-
 scipy==1.12.0
 pytest==8.1.1      # used by the testing chapter's examples
 openpyxl==3.1.2    # Excel examples in the Pandas chapter
+seaborn==0.13.2    # Phase 8 examples (installed in the browser via micropip)
+plotly==5.22.0     # Phase 8 examples (figure objects are inspected as text)

@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CHAPTERS, chapterById } from '../curriculum/chapters';
 import { PHASES } from '../curriculum/phases';
@@ -56,6 +57,12 @@ describe.each(complete.filter((c) => hasLesson(c.id)).map((c) => [c.id]))('lesso
     const md = (await loadLesson(id))!;
     const ids = new Set(WIDGETS.map((w) => w.id));
     for (const m of md.matchAll(/```widget\n([\w-]+)\n```/g)) expect(ids.has(m[1]), m[1]).toBe(true);
+  });
+
+  it('references only figures that exist in public/ (rendered by scripts/render_figures.py)', async () => {
+    const md = (await loadLesson(id))!;
+    const refs = [...md.matchAll(/!\[[^\]]*\]\((\/[^)]+)\)/g), ...md.matchAll(/```plotly\n(\/\S+)\n```/g)].map((m) => m[1]);
+    for (const r of refs) expect(existsSync(`public${r}`), `${id}: missing ${r}`).toBe(true);
   });
 });
 
