@@ -1,0 +1,175 @@
+import type { QuizQuestion } from '../../types';
+
+const quiz: QuizQuestion[] = [
+  {
+    id: 'p4e-1', kind: 'concept', reference: 'try, except, else and finally',
+    prompt: 'When does the `else` block of a `try` statement run?',
+    options: [
+      { text: 'Only if an exception was raised', why: 'That is `except`.' },
+      { text: 'Only if the `try` block finished without raising', why: 'Correct.' },
+      { text: 'Always, like `finally`', why: '`finally` always runs; `else` is conditional.' },
+      { text: 'When no `except` clause matched', why: 'Then the exception propagates; `else` does not run.' },
+    ],
+    correct: 1,
+    explanation: 'Code in `else` is not protected by the handlers, which prevents catching errors you did not intend to.',
+  },
+  {
+    id: 'p4e-2', kind: 'output', reference: 'try, except, else and finally',
+    prompt: 'What does `f()` return?',
+    code: 'def f():\n    try:\n        return "try"\n    finally:\n        print("cleanup")',
+    options: [
+      { text: '`"try"`, and "cleanup" is never printed', why: '`finally` runs even after `return`.' },
+      { text: 'It prints "cleanup", then returns `"try"`', why: 'Correct.' },
+      { text: '`None`', why: 'The return value of `try` is kept.' },
+      { text: '`SyntaxError`', why: 'This is valid code.' },
+    ],
+    correct: 1,
+    explanation: '`finally` is guaranteed to run on the way out, whatever the exit path.',
+  },
+  {
+    id: 'p4e-3', kind: 'debugging', reference: 'Catch specific exceptions, never everything',
+    prompt: 'A loop sums `float(row["amount"])` inside `try: ... except Exception: pass`. The total is lower than expected. What is the problem?',
+    options: [
+      { text: '`float` is imprecise', why: 'Rounding cannot explain missing rows.' },
+      { text: 'The broad handler silently skips rows with any error, including typos in keys', why: 'Correct. Catch specific exceptions and record what was skipped.' },
+      { text: '`pass` stops the loop', why: '`pass` does nothing; the loop continues.' },
+      { text: '`Exception` does not catch `KeyError`', why: 'It does. That is exactly the problem.' },
+    ],
+    correct: 1,
+    explanation: 'Silent failure produces plausible but wrong numbers, the worst outcome in analytics.',
+  },
+  {
+    id: 'p4e-4', kind: 'code-reading', reference: 'Catching several exception types',
+    prompt: 'Handlers are listed as `except Exception:` first, then `except ValueError:`. What happens when a `ValueError` is raised?',
+    options: [
+      { text: 'The `ValueError` handler runs, because it is more specific', why: 'Python picks the first match in order, not the most specific.' },
+      { text: 'The `Exception` handler runs; the `ValueError` handler can never run', why: 'Correct.' },
+      { text: 'Both handlers run', why: 'Only one handler runs.' },
+      { text: '`SyntaxError`', why: 'It is valid, but a linter will warn you.' },
+    ],
+    correct: 1,
+    explanation: 'Order handlers from most specific to most general.',
+  },
+  {
+    id: 'p4e-5', kind: 'concept', reference: 'EAFP versus LBYL',
+    prompt: 'Which snippet is EAFP style?',
+    options: [
+      { text: '`if key in d: v = d[key]`', why: 'That is LBYL: it checks first.' },
+      { text: '`try: v = d[key]` / `except KeyError: v = default`', why: 'Correct.' },
+      { text: '`if os.path.exists(p): open(p)`', why: 'LBYL, and the file can disappear between the check and the open.' },
+      { text: '`assert key in d`', why: 'Assertions are for invariants, and can be disabled.' },
+    ],
+    correct: 1,
+    explanation: 'For an expected missing key, `d.get(key, default)` is simpler still.',
+  },
+  {
+    id: 'p4e-6', kind: 'concept', reference: 'Raising exceptions',
+    prompt: '`train_test_split(test_size=1.5)` should fail. Which exception type fits best?',
+    options: [
+      { text: '`TypeError`', why: 'The type (float) is correct; the value is not.' },
+      { text: '`ValueError`', why: 'Correct. It is the right type with an invalid value.' },
+      { text: '`KeyError`', why: 'No mapping lookup is involved.' },
+      { text: '`Exception`', why: 'Too generic for callers to handle precisely.' },
+    ],
+    correct: 1,
+    explanation: 'Messages should say what was expected and what was received.',
+  },
+  {
+    id: 'p4e-7', kind: 'concept', reference: 'Chaining: `raise ... from ...`',
+    prompt: 'What does `raise ConfigError("bad port") from e` add compared with a plain `raise ConfigError("bad port")`?',
+    options: [
+      { text: 'Nothing; they are identical', why: '`from e` marks `e` as the explicit cause.' },
+      { text: 'It records `e` as the direct cause (`__cause__`), and the traceback says so', why: 'Correct.' },
+      { text: 'It hides the original error', why: 'That is `from None`.' },
+      { text: 'It retries the operation', why: 'Raising never retries.' },
+    ],
+    correct: 1,
+    explanation: 'Read chained tracebacks bottom-up: your high-level error first, then the root cause.',
+  },
+  {
+    id: 'p4e-8', kind: 'code-reading', reference: 'Re-raising',
+    prompt: 'Inside `except FileNotFoundError:`, what does a bare `raise` do?',
+    options: [
+      { text: 'Raises a new generic `Exception`', why: 'It re-raises the current exception.' },
+      { text: 'Re-raises the same exception with its original traceback', why: 'Correct.' },
+      { text: '`SyntaxError`: `raise` needs an argument', why: 'A bare `raise` is valid inside a handler.' },
+      { text: 'Suppresses the exception', why: 'It propagates it.' },
+    ],
+    correct: 1,
+    explanation: 'Use it to log or clean up without handling the error.',
+  },
+  {
+    id: 'p4e-9', kind: 'scenario', reference: 'Custom exceptions',
+    prompt: 'Your library raises several kinds of data-validation errors. How should you design them?',
+    options: [
+      { text: 'Raise `Exception("...")` with different messages', why: 'Callers would have to parse message text.' },
+      { text: 'Define a base class (e.g. `PipelineError(Exception)`) with specific subclasses', why: 'Correct. Callers can catch broadly or precisely.' },
+      { text: 'Inherit from `BaseException`', why: 'That would escape `except Exception` handlers.' },
+      { text: 'Return error codes instead', why: 'Error codes are easy to ignore silently.' },
+    ],
+    correct: 1,
+    explanation: 'Custom exceptions can carry data, such as a list of missing columns.',
+  },
+  {
+    id: 'p4e-10', kind: 'concept', reference: 'Post-mortem debugging',
+    prompt: 'A notebook cell just crashed with a traceback. How do you inspect the local variables at the crash point?',
+    options: [
+      { text: 'Re-run the cell with print statements', why: 'That works, but it is slow; there is a direct way.' },
+      { text: 'Run `%debug` in the next cell', why: 'Correct. It opens pdb in the frame that raised.' },
+      { text: 'Restart the kernel', why: 'That throws away all state.' },
+      { text: 'Use `help()`', why: '`help` shows documentation.' },
+    ],
+    correct: 1,
+    explanation: 'Then use `p var`, `pp`, `u`/`d` to move between frames, and `q` to quit.',
+  },
+  {
+    id: 'p4e-11', kind: 'syntax', reference: '`breakpoint()` and pdb',
+    prompt: 'In pdb, which command steps **into** the function call on the current line?',
+    options: [
+      { text: '`n`', why: '`next` steps over calls.' },
+      { text: '`s`', why: 'Correct.' },
+      { text: '`c`', why: '`continue` runs to the next breakpoint.' },
+      { text: '`w`', why: '`where` prints the stack.' },
+    ],
+    correct: 1,
+    explanation: 'Remember the core set: n, s, c, p, l, w, q.',
+  },
+  {
+    id: 'p4e-12', kind: 'concept', reference: 'Logging',
+    prompt: 'With the default configuration, which messages are shown?',
+    options: [
+      { text: 'All levels', why: 'DEBUG and INFO are hidden by default.' },
+      { text: 'WARNING, ERROR and CRITICAL', why: 'Correct. The default threshold is WARNING.' },
+      { text: 'Only ERROR', why: 'Warnings are shown too.' },
+      { text: 'None until you add a file handler', why: 'The last-resort handler prints WARNING and above to stderr.' },
+    ],
+    correct: 1,
+    explanation: 'Set the level with `logging.basicConfig(level=logging.INFO)` in the entry point.',
+  },
+  {
+    id: 'p4e-13', kind: 'code-reading', reference: 'Basic usage',
+    prompt: 'Why is `log.info("loaded %d rows", n)` preferred over `log.info(f"loaded {n} rows")`?',
+    options: [
+      { text: 'f-strings are not allowed in logging', why: 'They work; they are just less efficient and less structured.' },
+      { text: 'Formatting is deferred until the message is actually emitted, and the template stays constant for aggregation', why: 'Correct.' },
+      { text: '`%d` rounds numbers', why: 'That is not the reason.' },
+      { text: 'It writes the message twice', why: 'It does not.' },
+    ],
+    correct: 1,
+    explanation: 'It matters most for expensive values in DEBUG messages that are usually disabled.',
+  },
+  {
+    id: 'p4e-14', kind: 'debugging', reference: 'Logging to a file and the console',
+    prompt: 'In Jupyter, `logging.basicConfig(level=logging.INFO)` seems to do nothing. Why?',
+    options: [
+      { text: 'Logging does not work in notebooks', why: 'It works.' },
+      { text: 'The root logger already has a handler, so basicConfig is a no-op; pass `force=True`', why: 'Correct.' },
+      { text: 'INFO is lower than DEBUG', why: 'INFO (20) is higher than DEBUG (10).' },
+      { text: 'You must restart Python after every call', why: '`force=True` is enough.' },
+    ],
+    correct: 1,
+    explanation: '`basicConfig` configures only an unconfigured root logger unless forced.',
+  },
+];
+
+export default quiz;
