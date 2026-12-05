@@ -1,0 +1,166 @@
+import type { QuizQuestion } from '../../types';
+
+const quiz: QuizQuestion[] = [
+  {
+    id: 'p2l-1', kind: 'output', reference: '`sort()` versus `sorted()`',
+    prompt: 'What does this print?',
+    code: 'xs = [3, 1, 2]\nys = xs.sort()\nprint(ys)',
+    options: [
+      { text: '`[1, 2, 3]`', why: '`sort()` sorts `xs` in place and returns `None`.' },
+      { text: '`None`', why: 'Correct. Use `sorted(xs)` for a new list.' },
+      { text: '`[3, 1, 2]`', why: '`ys` is the return value of `sort()`, not a copy of the list.' },
+      { text: '`TypeError`', why: 'The code runs.' },
+    ],
+    correct: 1,
+    explanation: 'In-place methods (`sort`, `append`, `reverse`, `extend`) return `None`.',
+  },
+  {
+    id: 'p2l-2', kind: 'output', reference: 'Creating and modifying lists',
+    prompt: 'What is `len(a)` after `a = [1, 2]` and `a.append([3, 4])`?',
+    options: [
+      { text: '`4`', why: 'That would be `extend`.' },
+      { text: '`3`', why: 'Correct. The list `[3, 4]` is added as a single element.' },
+      { text: '`2`', why: '`append` adds one element.' },
+      { text: '`1`', why: 'The original elements are kept.' },
+    ],
+    correct: 1,
+    explanation: '`append(x)` adds `x` as one element; `extend(iterable)` adds each item.',
+  },
+  {
+    id: 'p2l-3', kind: 'output', reference: 'Negative indexing',
+    prompt: 'Given `xs = [10, 20, 30, 40]`, what is `xs[-2:]`?',
+    options: [
+      { text: '`[30, 40]`', why: 'Correct. The last two elements.' },
+      { text: '`[30]`', why: 'The slice runs to the end.' },
+      { text: '`[10, 20]`', why: 'That is `xs[:-2]`.' },
+      { text: '`30`', why: 'Slices return lists, not single elements.' },
+    ],
+    correct: 0,
+    explanation: 'Negative indexes count from the end; `-1` is the last element.',
+  },
+  {
+    id: 'p2l-4', kind: 'output', reference: 'The `[[0] * n] * m` trap',
+    prompt: 'What does this print?',
+    code: 'grid = [[0] * 2] * 2\ngrid[0][0] = 1\nprint(grid)',
+    options: [
+      { text: '`[[1, 0], [0, 0]]`', why: 'Both rows are the same list object.' },
+      { text: '`[[1, 0], [1, 0]]`', why: 'Correct. The outer `* 2` repeats a reference to one inner list.' },
+      { text: '`[[1, 1], [0, 0]]`', why: 'Only index 0 of the shared row changed.' },
+      { text: '`TypeError`', why: 'Nested lists are allowed.' },
+    ],
+    correct: 1,
+    explanation: 'Use `[[0] * 2 for _ in range(2)]` to create independent rows.',
+  },
+  {
+    id: 'p2l-5', kind: 'syntax', reference: 'Tuples',
+    prompt: 'Which expression creates a tuple containing the single value 5?',
+    options: [
+      { text: '`(5)`', why: 'That is just 5 in parentheses.' },
+      { text: '`(5,)`', why: 'Correct. The trailing comma makes the tuple.' },
+      { text: '`tuple(5)`', why: '`tuple()` needs an iterable; an int raises `TypeError`.' },
+      { text: '`[5]`', why: 'That is a list.' },
+    ],
+    correct: 1,
+    explanation: 'Commas create tuples; parentheses only group. `5,` is also a tuple.',
+  },
+  {
+    id: 'p2l-6', kind: 'concept', reference: 'Why tuples exist',
+    prompt: 'Why can `(51.5, -0.1)` be a dictionary key but `[51.5, -0.1]` cannot?',
+    options: [
+      { text: 'Tuples are faster to type', why: 'Typing speed is irrelevant.' },
+      { text: 'A tuple of immutable values is hashable; lists are mutable and therefore unhashable', why: 'Correct.' },
+      { text: 'Dict keys must be numbers', why: 'Keys can be any hashable object.' },
+      { text: 'Lists are not ordered', why: 'Lists are ordered.' },
+    ],
+    correct: 1,
+    explanation: 'A key\'s hash must never change. A list could change after insertion, so Python forbids it.',
+  },
+  {
+    id: 'p2l-7', kind: 'output', reference: 'Star unpacking',
+    prompt: 'What are `first` and `rest` after `first, *rest = (1, 2, 3)`?',
+    options: [
+      { text: '`1` and `(2, 3)`', why: 'The starred target always becomes a list, even when unpacking a tuple.' },
+      { text: '`1` and `[2, 3]`', why: 'Correct.' },
+      { text: '`[1]` and `[2, 3]`', why: '`first` is a single element.' },
+      { text: '`ValueError`', why: 'A starred target absorbs any extra elements.' },
+    ],
+    correct: 1,
+    explanation: 'At most one starred name is allowed per unpacking.',
+  },
+  {
+    id: 'p2l-8', kind: 'concept', reference: 'Performance characteristics',
+    prompt: 'Which list operation is O(n)?',
+    options: [
+      { text: '`xs[500]`', why: 'Index access is O(1).' },
+      { text: '`xs.append(v)`', why: 'Amortised O(1).' },
+      { text: '`xs.insert(0, v)`', why: 'Correct. Every element shifts one place right.' },
+      { text: '`len(xs)`', why: 'The length is stored, so it is O(1).' },
+    ],
+    correct: 2,
+    explanation: 'Use `collections.deque` for fast additions and removals at both ends.',
+  },
+  {
+    id: 'p2l-9', kind: 'output', reference: 'Sorting with a key',
+    prompt: 'What is `sorted(["bob", "Alice", "carl"])`?',
+    options: [
+      { text: '`["Alice", "bob", "carl"]`', why: 'Correct. Here uppercase "A" (65) also sorts first alphabetically.' },
+      { text: '`["bob", "carl", "Alice"]`', why: 'Uppercase letters have lower code points than lowercase ones.' },
+      { text: '`["carl", "bob", "Alice"]`', why: 'The default order is ascending.' },
+      { text: 'It depends on the locale', why: 'Python compares code points, not locale rules.' },
+    ],
+    correct: 0,
+    explanation: 'With `"bob"` and `"Zed"`, uppercase would win: `["Zed", "bob"]`. Use `key=str.lower` for case-insensitive order.',
+  },
+  {
+    id: 'p2l-10', kind: 'output', reference: 'Multiple variable assignment',
+    prompt: 'What does this print?',
+    code: 'a = b = []\na.append(1)\nprint(b)',
+    options: [
+      { text: '`[]`', why: 'Chained assignment binds both names to the same list.' },
+      { text: '`[1]`', why: 'Correct. There is only one list object.' },
+      { text: '`None`', why: '`b` refers to the list.' },
+      { text: '`NameError`', why: '`b` is defined.' },
+    ],
+    correct: 1,
+    explanation: 'Use `a, b = [], []` for two independent lists.',
+  },
+  {
+    id: 'p2l-11', kind: 'scenario', reference: 'Intermediate: top-N with ties broken',
+    prompt: 'You need to sort `(name, score)` pairs by score descending, then name ascending. Which key works?',
+    options: [
+      { text: '`key=lambda r: (r[1], r[0]), reverse=True`', why: 'This would also reverse the names.' },
+      { text: '`key=lambda r: (-r[1], r[0])`', why: 'Correct. Negate the numeric score; tuples compare element by element.' },
+      { text: '`key=lambda r: r[1] + r[0]`', why: 'You cannot add a number to a string.' },
+      { text: '`key=max`', why: '`max` is not a meaningful key here.' },
+    ],
+    correct: 1,
+    explanation: 'Tuple keys are the standard way to sort by several criteria.',
+  },
+  {
+    id: 'p2l-12', kind: 'output', reference: 'Tuples',
+    prompt: 'What does this print?',
+    code: 't = ([1], 2)\nt[0].append(9)\nprint(t)',
+    options: [
+      { text: '`TypeError`, because tuples are immutable', why: 'The tuple\'s references do not change; the list it holds is mutable.' },
+      { text: '`([1, 9], 2)`', why: 'Correct.' },
+      { text: '`([1], 2)`', why: 'The inner list was modified.' },
+      { text: '`([1], 2, 9)`', why: '`append` acts on the inner list, not the tuple.' },
+    ],
+    correct: 1,
+    explanation: 'Such a tuple is not hashable: `hash(([1], 2))` raises `TypeError`.',
+  },
+  {
+    id: 'p2l-13', kind: 'concept', reference: 'Introduction to Python collections',
+    prompt: 'Which is the best fit for one database row with name, age and city?',
+    options: [
+      { text: 'A list, because rows change', why: 'A row has a fixed structure; a list suggests "many items of the same kind".' },
+      { text: 'A tuple (or a named tuple / dataclass)', why: 'Correct. A fixed number of heterogeneous fields.' },
+      { text: 'A set', why: 'Sets are unordered and drop duplicates.' },
+      { text: 'A string joined with commas', why: 'Then you would have to parse it every time you use it.' },
+    ],
+    correct: 1,
+    explanation: 'Many rows → a list of tuples (or of dicts). Phase 5 introduces dataclasses for richer records.',
+  },
+];
+
+export default quiz;
