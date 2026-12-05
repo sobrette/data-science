@@ -1,0 +1,168 @@
+import type { QuizQuestion } from '../../types';
+
+const quiz: QuizQuestion[] = [
+  {
+    id: 'p1c-1', kind: 'output', reference: 'if, elif and else',
+    prompt: 'With `score = 90`, what does this return?',
+    code: 'if score >= 50:\n    result = "pass"\nelif score >= 85:\n    result = "distinction"\nelse:\n    result = "fail"',
+    options: [
+      { text: '`"distinction"`', why: 'The first true branch wins, and `score >= 50` is checked first.' },
+      { text: '`"pass"`', why: 'Correct. The branch order is wrong, so the distinction branch is unreachable for scores ≥ 50.' },
+      { text: 'Both branches run', why: 'Only one branch of an if/elif chain runs.' },
+      { text: '`"fail"`', why: '90 ≥ 50.' },
+    ],
+    correct: 1,
+    explanation: 'Order elif conditions from most specific (or highest threshold) to least.',
+  },
+  {
+    id: 'p1c-2', kind: 'output', reference: 'The range() function',
+    prompt: 'What is `list(range(2, 10, 3))`?',
+    options: [
+      { text: '`[2, 5, 8]`', why: 'Correct. Start at 2, step 3, stop before 10.' },
+      { text: '`[2, 5, 8, 11]`', why: '11 is beyond the exclusive stop.' },
+      { text: '`[3, 6, 9]`', why: 'The sequence starts at 2, not 3.' },
+      { text: '`[2, 3, 4, 5, 6, 7, 8, 9]`', why: 'The step argument is 3.' },
+    ],
+    correct: 0,
+    explanation: '`range(start, stop, step)` excludes `stop`, just like slicing.',
+  },
+  {
+    id: 'p1c-3', kind: 'code-reading', reference: 'Loop `else`',
+    prompt: 'When does the `else` block of a `for` loop run?',
+    options: [
+      { text: 'When the loop body never executes', why: 'It also runs then, but that is not the defining rule.' },
+      { text: 'When the loop finishes without hitting `break`', why: 'Correct, including the case of an empty iterable.' },
+      { text: 'When an exception occurs', why: 'Exceptions propagate. Use try/except for those.' },
+      { text: 'After every iteration', why: 'It runs at most once.' },
+    ],
+    correct: 1,
+    explanation: 'Read it as "no break". It is ideal for "search, and report if not found".',
+  },
+  {
+    id: 'p1c-4', kind: 'syntax', reference: 'For loops',
+    prompt: 'What is the idiomatic way to print each city with its position starting at 1?',
+    options: [
+      { text: '`for i in range(len(cities)): print(i + 1, cities[i])`', why: 'This works but is not idiomatic.' },
+      { text: '`for i, city in enumerate(cities, start=1): print(i, city)`', why: 'Correct.' },
+      { text: '`for (i = 1; i <= len(cities); i++)`', why: 'C-style loops do not exist in Python.' },
+      { text: '`for city in cities: print(cities.index(city), city)`', why: '`index` is O(n) and returns the first match, which is wrong with duplicates.' },
+    ],
+    correct: 1,
+    explanation: '`enumerate` yields `(index, item)` pairs; `zip` pairs up parallel sequences.',
+  },
+  {
+    id: 'p1c-5', kind: 'output', reference: 'Break, continue and pass',
+    prompt: 'What is printed?',
+    code: 'for n in [1, 2, 3, 4, 5]:\n    if n == 2:\n        continue\n    if n == 4:\n        break\n    print(n, end=" ")',
+    options: [
+      { text: '`1 3 `', why: 'Correct. 2 is skipped, and the loop stops at 4.' },
+      { text: '`1 3 5 `', why: '`break` at 4 ends the loop, so 5 never runs.' },
+      { text: '`1 `', why: '`continue` only skips the current iteration.' },
+      { text: '`1 2 3 `', why: '2 is skipped by `continue`.' },
+    ],
+    correct: 0,
+    explanation: '`continue` → next iteration; `break` → leave the innermost loop.',
+  },
+  {
+    id: 'p1c-6', kind: 'concept', reference: 'Match statements',
+    prompt: 'How does `match` differ from a JavaScript `switch`?',
+    options: [
+      { text: 'It falls through to the next case without `break`', why: 'That is the JavaScript behaviour; `match` never falls through.' },
+      { text: 'It can destructure sequences and dicts, check types, capture values and use guards, with no fall-through', why: 'Correct.' },
+      { text: 'It only works with integers', why: 'It works with any value.' },
+      { text: 'It requires `default:`', why: 'The wildcard is `case _:`, and it is optional.' },
+    ],
+    correct: 1,
+    explanation: 'Structural pattern matching (3.10+) is closer to C# pattern matching than to a classic switch.',
+  },
+  {
+    id: 'p1c-7', kind: 'debugging', reference: 'Capture patterns and guards',
+    prompt: 'With `LIMIT = 100`, why does `case LIMIT:` match every value?',
+    code: 'LIMIT = 100\nmatch value:\n    case LIMIT:\n        print("at limit")',
+    options: [
+      { text: 'Because 100 is truthy', why: 'Truthiness is not involved in pattern matching.' },
+      { text: 'A bare name is a capture pattern: it binds the value to `LIMIT` instead of comparing', why: 'Correct. Use a dotted name or a guard: `case v if v == LIMIT:`.' },
+      { text: 'Constants are not allowed in Python', why: 'They are, by convention.' },
+      { text: 'It only matches when `value` is 100', why: 'That is the intended meaning, but not what Python does.' },
+    ],
+    correct: 1,
+    explanation: 'Since Python 3.10, a bare capture name followed by more cases is a `SyntaxError` ("makes remaining patterns unreachable"), but as the last case it silently captures.',
+  },
+  {
+    id: 'p1c-8', kind: 'output', reference: 'Common mistakes',
+    prompt: 'What does this print?',
+    code: 'nums = [1, 2, 2, 3]\nfor n in nums:\n    if n == 2:\n        nums.remove(n)\nprint(nums)',
+    options: [
+      { text: '`[1, 3]`', why: 'Removing during iteration shifts elements, so the second 2 is skipped.' },
+      { text: '`[1, 2, 3]`', why: 'Correct. A classic mutation-during-iteration bug.' },
+      { text: '`[1, 2, 2, 3]`', why: '`remove` does remove one element.' },
+      { text: '`RuntimeError`', why: 'Lists do not raise (dicts and sets do when their size changes during iteration).' },
+    ],
+    correct: 1,
+    explanation: 'Build a new list instead: `[n for n in nums if n != 2]`.',
+  },
+  {
+    id: 'p1c-9', kind: 'concept', reference: 'While loops',
+    prompt: 'Python has no `do ... while` loop. What is the idiomatic replacement?',
+    options: [
+      { text: '`repeat: ... until cond`', why: 'Python has no repeat/until.' },
+      { text: '`while True:` with a `break` when the exit condition is met', why: 'Correct.' },
+      { text: 'Recursion', why: 'Recursion is possible but not idiomatic for this, and it hits the recursion limit.' },
+      { text: '`for _ in range(inf)`', why: '`range` requires integers.' },
+    ],
+    correct: 1,
+    explanation: 'Put the exit test wherever it belongs in the body; `break` exits the loop.',
+  },
+  {
+    id: 'p1c-10', kind: 'output', reference: 'The loop variable survives the loop',
+    prompt: 'What does this print?',
+    code: 'for i in range(4):\n    pass\nprint(i)',
+    options: [
+      { text: '`NameError`', why: 'Python has no block scope; `i` still exists after the loop.' },
+      { text: '`3`', why: 'Correct. The last value assigned.' },
+      { text: '`4`', why: '`range(4)` stops at 3.' },
+      { text: '`None`', why: '`i` holds the last integer.' },
+    ],
+    correct: 1,
+    explanation: 'Loops and `if` blocks do not create new scopes; only functions (and classes, modules, comprehensions) do.',
+  },
+  {
+    id: 'p1c-11', kind: 'scenario', reference: 'Nested loops',
+    prompt: 'You must match 50,000 orders to 50,000 customers by `customer_id`. Two nested loops are too slow. What is the better approach?',
+    options: [
+      { text: 'Use threads', why: 'The GIL limits CPU-bound threading, and it is still O(n²) work.' },
+      { text: 'Build a dict `{customer_id: customer}` once, then do one O(1) lookup per order', why: 'Correct. O(n) overall. Pandas `merge` does this for you.' },
+      { text: 'Sort both lists alphabetically and nest the loops', why: 'Sorting alone does not remove the nested scan.' },
+      { text: 'Add `break` to the inner loop', why: 'That helps a little but is still O(n²) in the worst case.' },
+    ],
+    correct: 1,
+    explanation: '2.5 billion comparisons become 100,000 operations. Hash-based lookups are a central performance tool.',
+  },
+  {
+    id: 'p1c-12', kind: 'output', reference: 'Sequence and mapping patterns',
+    prompt: 'What does `handle("load a.csv b.csv")` return with these cases?',
+    code: 'match command.split():\n    case ["load", filename]:\n        return f"loading {filename}"\n    case [verb, *rest]:\n        return f"{verb} with {len(rest)} args"',
+    options: [
+      { text: '`"loading a.csv"`', why: 'The first pattern requires exactly two elements, and there are three.' },
+      { text: '`"load with 2 args"`', why: 'Correct. The second pattern matches any non-empty list.' },
+      { text: '`"loading a.csv b.csv"`', why: 'A single capture name binds one element.' },
+      { text: 'It returns `None`', why: 'The second case matches.' },
+    ],
+    correct: 1,
+    explanation: 'Sequence patterns check the length unless they contain a `*rest` star pattern.',
+  },
+  {
+    id: 'p1c-13', kind: 'comparison', reference: 'For loops',
+    prompt: 'Which JavaScript loop is equivalent to Python\'s `for x in items:`?',
+    options: [
+      { text: '`for (const x in items)`', why: '`for...in` iterates keys or indices in JavaScript.' },
+      { text: '`for (const x of items)`', why: 'Correct. `for...of` iterates values.' },
+      { text: '`items.map(x => ...)`', why: '`map` builds a new array; it is not a loop statement.' },
+      { text: '`while (x in items)`', why: 'That is not a valid iteration.' },
+    ],
+    correct: 1,
+    explanation: 'C#: `foreach (var x in items)`. Python\'s `in` inside `for` always means "each item of".',
+  },
+];
+
+export default quiz;
