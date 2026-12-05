@@ -209,7 +209,7 @@ export const CHAPTERS: Chapter[] = [
     summary: 'import pandas as pd, Series, DataFrame, index, reading CSV/Excel/JSON/Parquet/SQL, inspection, selecting rows/columns, loc vs iloc.',
     topics: ['What is Pandas?', 'Why Data Scientists use Pandas', 'Installing and importing Pandas', 'Understanding import pandas as pd', 'Series', 'DataFrames', 'DataFrame indexes', 'Creating DataFrames', 'Reading CSV files', 'Reading Excel files', 'Reading JSON files', 'Reading Parquet files', 'Reading data from SQL databases', 'Inspecting datasets', 'Selecting columns', 'Selecting rows', 'loc versus iloc'],
     objectives: ['Create DataFrames from dicts and files', 'Inspect with head/info/describe', 'Select with [], loc and iloc'],
-    prerequisites: ['p6-numpy-arrays', 'p2-dicts-sets', 'p4-files-data-formats'], difficulty: 'intermediate', domains: ['python', 'data-analysis'], estimatedMinutes: 60, status: 'complete',
+    prerequisites: ['p6-numpy-arrays', 'p2-dicts-sets', 'p4-files-data-formats'], difficulty: 'intermediate', domains: ['python', 'data-analysis'], estimatedMinutes: 60, status: 'planned',
     widgets: ['dataframe-filter'],
   },
   {
@@ -217,7 +217,7 @@ export const CHAPTERS: Chapter[] = [
     summary: 'Boolean filters, sorting, new columns, dtypes, missing values, duplicates, .str, categoricals, dates, GroupBy, agg, transform, map/apply.',
     topics: ['Filtering data', 'Sorting data', 'Creating calculated columns', 'Modifying columns', 'Removing rows and columns', 'Data types and conversion', 'Missing values', 'Duplicate records', 'String operations', 'Categorical data', 'Date and time operations', 'GroupBy', 'Aggregation', 'Transform', 'Map and apply', 'Vectorized operations'],
     objectives: ['Filter with & | ~ and query()', 'Clean dtypes, nulls and duplicates', 'Answer business questions with groupby/agg/transform'],
-    prerequisites: ['p7-pandas-foundations', 'p3-args-functional'], difficulty: 'intermediate', domains: ['python', 'data-analysis'], estimatedMinutes: 65, status: 'complete',
+    prerequisites: ['p7-pandas-foundations', 'p3-args-functional'], difficulty: 'intermediate', domains: ['python', 'data-analysis'], estimatedMinutes: 65, status: 'planned',
     widgets: ['dataframe-filter'],
   },
   {
@@ -225,7 +225,7 @@ export const CHAPTERS: Chapter[] = [
     summary: 'merge/join/concat, pivot tables, crosstab, melt, MultiIndex, rolling and window functions, method chaining, performance and export.',
     topics: ['Merge', 'Join', 'Concatenation', 'Pivot tables', 'Crosstab', 'Melt and reshaping', 'MultiIndex', 'Rolling operations', 'Window functions', 'Method chaining', 'Pandas performance optimization', 'Exporting datasets', 'End-to-end Pandas data analysis'],
     objectives: ['Merge like SQL joins and validate cardinality', 'Pivot and melt between wide/long', 'Compute rolling and cumulative metrics'],
-    prerequisites: ['p7-pandas-transform'], difficulty: 'intermediate', domains: ['python', 'data-analysis', 'sql'], estimatedMinutes: 60, status: 'complete',
+    prerequisites: ['p7-pandas-transform'], difficulty: 'intermediate', domains: ['python', 'data-analysis', 'sql'], estimatedMinutes: 60, status: 'planned',
     widgets: ['dataframe-merge'],
   },
   // ───────────────────────── Phase 8 ─────────────────────────
@@ -234,7 +234,7 @@ export const CHAPTERS: Chapter[] = [
     summary: 'The Figure/Axes model, line/bar/hist/scatter/box/violin/heatmap/pair plots, subplots, choosing and interpreting charts, misleading charts.',
     topics: ['Matplotlib', 'Seaborn', 'Figures and axes', 'Line charts', 'Bar charts', 'Histograms', 'Scatter plots', 'Box plots', 'Violin plots', 'Heatmaps', 'Distribution plots', 'Pair plots', 'Subplots', 'Choosing appropriate charts', 'Interpreting visualizations', 'Detecting misleading charts'],
     objectives: ['Use the object-oriented fig, ax API', 'Pick the right chart for the question', 'Spot truncated axes and other distortions'],
-    prerequisites: ['p7-pandas-transform'], difficulty: 'intermediate', domains: ['python', 'data-analysis'], estimatedMinutes: 60, status: 'complete',
+    prerequisites: ['p7-pandas-transform'], difficulty: 'intermediate', domains: ['python', 'data-analysis'], estimatedMinutes: 60, status: 'planned',
   },
   {
     id: 'p8-plotly-storytelling', phaseId: 'p8', title: 'Interactive Plotly Charts and Data Storytelling',
