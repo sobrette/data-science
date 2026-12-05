@@ -1,0 +1,156 @@
+import type { QuizQuestion } from '../../types';
+
+const quiz: QuizQuestion[] = [
+  {
+    id: 'p1v-1', kind: 'output', reference: 'Variables and assignments',
+    prompt: 'What is printed?',
+    code: 'a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)',
+    options: [
+      { text: '`[1, 2, 3]`', why: 'That assumes `b = a` copies the list. It does not.' },
+      { text: '`[1, 2, 3, 4]`', why: 'Correct. `a` and `b` are two names for one list object.' },
+      { text: '`[4]`', why: '`append` adds to the existing list.' },
+      { text: 'An error', why: 'This is valid code.' },
+    ],
+    correct: 1,
+    explanation: 'Assignment binds a name to an object; it never copies. Use `a.copy()` (or `list(a)`) for a new list.',
+  },
+  {
+    id: 'p1v-2', kind: 'output', reference: 'Rebinding is not mutation',
+    prompt: 'What is printed?',
+    code: 'x = 10\ny = x\nx = x + 5\nprint(x, y)',
+    options: [
+      { text: '`15 15`', why: '`x + 5` creates a new int object and rebinds `x`. `y` still refers to 10.' },
+      { text: '`15 10`', why: 'Correct. Integers are immutable, so rebinding `x` cannot affect `y`.' },
+      { text: '`10 15`', why: 'The names are reversed.' },
+      { text: '`10 10`', why: '`x` is rebound to 15.' },
+    ],
+    correct: 1,
+    explanation: 'Rebinding a name never changes other names. Only *mutating* a shared mutable object is visible through every name that refers to it.',
+  },
+  {
+    id: 'p1v-3', kind: 'debugging', reference: 'Indentation errors',
+    prompt: 'Which error does this code raise?',
+    code: 'if True:\nprint("yes")',
+    options: [
+      { text: '`NameError`', why: 'All the names exist. The problem is the block structure.' },
+      { text: '`IndentationError: expected an indented block`', why: 'Correct. A line ending in `:` must be followed by an indented block.' },
+      { text: '`TypeError`', why: 'No operation is applied to the wrong type.' },
+      { text: 'No error; it prints `yes`', why: 'Indentation is syntax in Python.' },
+    ],
+    correct: 1,
+    explanation: 'Indent the body by 4 spaces. Use `pass` if a block is intentionally empty.',
+  },
+  {
+    id: 'p1v-4', kind: 'code-reading', reference: 'Indentation changes meaning',
+    prompt: 'How many times is `"tick"` printed?',
+    code: 'for i in range(3):\n    x = i\nprint("tick")',
+    options: [
+      { text: '0', why: 'The print is outside the loop, so it runs once after the loop.' },
+      { text: '1', why: 'Correct. It is not indented, so it is not part of the loop body.' },
+      { text: '3', why: 'It would print 3 times only if it were indented inside the loop.' },
+      { text: '4', why: '`range(3)` has three values, and the print is not in the loop anyway.' },
+    ],
+    correct: 1,
+    explanation: 'The block ends at the first line indented less than the block. Moving one line by four spaces changes the program.',
+  },
+  {
+    id: 'p1v-5', kind: 'comparison', reference: 'Strong typing',
+    prompt: 'Which statement about `"Age: " + 30` is true?',
+    options: [
+      { text: 'Python, C# and JavaScript all give `"Age: 30"`', why: 'Python refuses the implicit conversion.' },
+      { text: 'Python raises `TypeError`; C# and JavaScript give `"Age: 30"`', why: 'Correct. Python is strongly typed.' },
+      { text: 'Python gives `"Age: 30"`; JavaScript raises an error', why: 'Reversed. JavaScript coerces.' },
+      { text: 'All three raise errors', why: 'C# calls `ToString()` on the number and JavaScript coerces it.' },
+    ],
+    correct: 1,
+    explanation: 'Use `f"Age: {30}"` or `"Age: " + str(30)`.',
+  },
+  {
+    id: 'p1v-6', kind: 'concept', reference: 'Dynamic typing',
+    prompt: 'In Python, what has a type?',
+    options: [
+      { text: 'Variables (names)', why: 'Names are just labels and can be rebound to objects of any type.' },
+      { text: 'Objects', why: 'Correct. `type(obj)` asks the object.' },
+      { text: 'Both, and they must match', why: 'There is no declared variable type to match (hints are not enforced).' },
+      { text: 'Neither: Python is untyped', why: 'Python is dynamically and strongly typed, not untyped.' },
+    ],
+    correct: 1,
+    explanation: 'That is the essence of dynamic typing. The type travels with the object and is checked when an operation runs.',
+  },
+  {
+    id: 'p1v-7', kind: 'syntax', reference: 'Python naming conventions',
+    prompt: 'Following PEP 8, which name is best for a function that loads customer data?',
+    options: [
+      { text: '`LoadCustomerData`', why: 'PascalCase is for classes.' },
+      { text: '`loadCustomerData`', why: 'camelCase is a JavaScript/Java convention.' },
+      { text: '`load_customer_data`', why: 'Correct: snake_case for functions and variables.' },
+      { text: '`LOAD_CUSTOMER_DATA`', why: 'UPPER_CASE is for constants.' },
+    ],
+    correct: 2,
+    explanation: 'snake_case for functions and variables, PascalCase for classes, UPPER_SNAKE_CASE for constants, `_leading_underscore` for internal names.',
+  },
+  {
+    id: 'p1v-8', kind: 'debugging', reference: 'Do not shadow built-ins',
+    prompt: 'Why does the second line fail?',
+    code: 'max = 100\nprint(max([3, 7, 2]))',
+    options: [
+      { text: '`max` cannot take a list', why: 'The built-in `max` accepts any iterable.' },
+      { text: 'The name `max` now refers to the int 100, hiding the built-in function', why: 'Correct. You get `TypeError: \'int\' object is not callable`.' },
+      { text: '`max` is a reserved keyword', why: 'It is a built-in function, not a keyword, which is exactly why Python lets you overwrite it.' },
+      { text: 'Lists must be converted to tuples first', why: 'Not required.' },
+    ],
+    correct: 1,
+    explanation: 'Use descriptive names such as `max_price`. In a notebook, `del max` restores access to the built-in.',
+  },
+  {
+    id: 'p1v-9', kind: 'concept', reference: 'Comments and docstrings',
+    prompt: 'What distinguishes a docstring from a comment?',
+    options: [
+      { text: 'Docstrings are kept at runtime as `__doc__` and shown by `help()`; comments are discarded', why: 'Correct.' },
+      { text: 'Docstrings are faster', why: 'Speed is irrelevant here.' },
+      { text: 'Comments can span multiple lines but docstrings cannot', why: 'Reversed. Triple-quoted docstrings can span lines; each comment line needs its own `#`.' },
+      { text: 'There is no difference', why: 'Only docstrings exist at runtime.' },
+    ],
+    correct: 0,
+    explanation: 'A docstring must be the first statement in the module, function or class body.',
+  },
+  {
+    id: 'p1v-10', kind: 'output', reference: 'Assignment forms',
+    prompt: 'What is printed?',
+    code: 'a, b = 1, 2\na, b = b, a\nprint(a, b)',
+    options: [
+      { text: '`1 2`', why: 'The second line swaps the values.' },
+      { text: '`2 1`', why: 'Correct. The right side is evaluated fully (into a tuple) before either name is rebound.' },
+      { text: '`2 2`', why: 'That would happen with two separate sequential assignments, but this is simultaneous.' },
+      { text: '`SyntaxError`', why: 'Tuple unpacking is valid Python.' },
+    ],
+    correct: 1,
+    explanation: 'Python evaluates `b, a` into the tuple `(2, 1)`, then unpacks it into `a` and `b`. No temporary variable is needed.',
+  },
+  {
+    id: 'p1v-11', kind: 'syntax', reference: 'Assignment forms',
+    prompt: 'How do you increase `count` by one in Python?',
+    options: [
+      { text: '`count++`', why: 'Python has no `++` operator; this is a `SyntaxError`.' },
+      { text: '`count += 1`', why: 'Correct.' },
+      { text: '`++count`', why: 'This parses as `+(+count)` and changes nothing.' },
+      { text: '`inc(count)`', why: 'There is no built-in `inc`.' },
+    ],
+    correct: 1,
+    explanation: 'Augmented assignment: `+=`, `-=`, `*=`, `/=`, `//=`, `%=`, `**=`.',
+  },
+  {
+    id: 'p1v-12', kind: 'scenario', reference: 'Intermediate: the aliasing trap in a data pipeline',
+    prompt: 'Before cleaning a list `prices`, you write `backup = prices`, then replace negative values in `prices`. What does `backup` contain?',
+    options: [
+      { text: 'The original values, including negatives', why: '`backup = prices` created an alias, not a copy.' },
+      { text: 'The cleaned values, because both names refer to the same list', why: 'Correct. Use `prices.copy()` to keep a snapshot.' },
+      { text: 'An empty list', why: 'Nothing removed the elements.' },
+      { text: '`None`', why: 'Assignment binds the name to the list.' },
+    ],
+    correct: 1,
+    explanation: 'The same applies to DataFrames: `df_backup = df` is an alias; `df.copy()` is a copy.',
+  },
+];
+
+export default quiz;
