@@ -35,6 +35,7 @@ const PRELUDE = `
 import os, warnings
 os.environ.setdefault("MPLBACKEND", "AGG")
 warnings.filterwarnings("ignore", message=".*non-interactive.*")
+warnings.filterwarnings("ignore", message=r"(?s).*Pyarrow will become a required dependency")
 `;
 
 const EPILOGUE = `

@@ -10,7 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc -b --noEmit",
-    "verify:python": "python3 scripts/verify_python_examples.py"
+    "verify:python": ".venv-verify/bin/python scripts/verify_python_examples.py"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",

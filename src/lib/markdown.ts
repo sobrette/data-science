@@ -37,7 +37,7 @@ export function extractToc(md: string): TocItem[] {
 }
 
 export function slugFor(md: string, headingText: string): string | null {
-  const target = headingText.trim().toLowerCase();
+  const target = plainHeading(headingText).toLowerCase();
   const hit = extractToc(md).find((t) => t.text.toLowerCase() === target);
   return hit?.id ?? null;
 }
