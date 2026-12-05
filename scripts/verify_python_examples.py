@@ -10,7 +10,8 @@ Normalisation:
   * trailing whitespace and trailing blank lines are ignored;
   * absolute paths to main.py in tracebacks become "main.py";
   * traceback caret lines (only ^ and ~) are ignored, since they vary across versions;
-  * an output line that is exactly "..." matches any number of lines (use for addresses, timings).
+  * an output line that is exactly "..." matches any number of lines, and "..." inside a line
+    matches any characters (use for memory addresses, timings and other run-dependent values).
 
 Run with the interpreter that matches the in-browser runtime (see scripts/requirements-verify.txt):
     .venv-verify/bin/python scripts/verify_python_examples.py [lesson-id ...]
@@ -70,12 +71,20 @@ def normalise(text: str, workdir: str) -> list[str]:
     return out
 
 
+def line_matches(expected: str, actual: str) -> bool:
+    """Exact match, except that "..." inside a line matches any run of characters."""
+    if "..." not in expected:
+        return expected == actual
+    pattern = ".*".join(re.escape(part) for part in expected.split("..."))
+    return re.fullmatch(pattern, actual) is not None
+
+
 def matches(expected: list[str], actual: list[str]) -> bool:
     if not expected:
         return not actual
     if expected[0] == "...":
         return any(matches(expected[1:], actual[k:]) for k in range(len(actual) + 1))
-    return bool(actual) and expected[0] == actual[0] and matches(expected[1:], actual[1:])
+    return bool(actual) and line_matches(expected[0], actual[0]) and matches(expected[1:], actual[1:])
 
 
 def main() -> int:
