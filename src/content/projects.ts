@@ -481,7 +481,7 @@ power = NormalIndPower().power(effect_size=proportion_effectsize(0.13, 0.10), no
 print(f"power to detect 10% -> 13% with 300 per group: {power:.2f}")
 \`\`\`
 
-**Interpretation:** with ~300 users per group the power to detect a 3-point lift is only about 0.2, so a non-significant result here would *not* show the change is useless. Recommend running longer to the sample size computed by \`NormalIndPower().solve_power(...)\`.`,
+**Interpretation:** with ~300 users per group the power to detect a 3-point lift is only about 0.2, so a non-significant result here would *not* show the change is useless. In fact, in this particular sample the treatment converted slightly *less* than control (8.7% vs 9.3%) even though the true rates are 10% vs 13% — exactly the kind of misleading result an underpowered test produces. Recommend running longer to the sample size computed by \`NormalIndPower().solve_power(...)\`.`,
     portfolio: ['Write it as a one-page experiment readout: hypothesis, design, result with CI, decision, risks.'],
   },
   {
