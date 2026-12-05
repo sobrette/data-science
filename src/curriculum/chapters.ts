@@ -217,7 +217,7 @@ export const CHAPTERS: Chapter[] = [
     summary: 'Boolean filters, sorting, new columns, dtypes, missing values, duplicates, .str, categoricals, dates, GroupBy, agg, transform, map/apply.',
     topics: ['Filtering data', 'Sorting data', 'Creating calculated columns', 'Modifying columns', 'Removing rows and columns', 'Data types and conversion', 'Missing values', 'Duplicate records', 'String operations', 'Categorical data', 'Date and time operations', 'GroupBy', 'Aggregation', 'Transform', 'Map and apply', 'Vectorized operations'],
     objectives: ['Filter with & | ~ and query()', 'Clean dtypes, nulls and duplicates', 'Answer business questions with groupby/agg/transform'],
-    prerequisites: ['p7-pandas-foundations', 'p3-args-functional'], difficulty: 'intermediate', domains: ['python', 'data-analysis'], estimatedMinutes: 65, status: 'planned',
+    prerequisites: ['p7-pandas-foundations', 'p3-args-functional'], difficulty: 'intermediate', domains: ['python', 'data-analysis'], estimatedMinutes: 65, status: 'complete',
     widgets: ['dataframe-filter'],
   },
   {
